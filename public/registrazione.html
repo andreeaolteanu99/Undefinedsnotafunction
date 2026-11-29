@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accedi o registrati — Undefinedsnotafunction</title>
+  <meta name="description" content="Crea il tuo account con username e foto profilo, oppure accedi per continuare i corsi di JavaScript, CSS e database.">
+  <link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="./css/variabili.css">
+  <link rel="stylesheet" href="./css/componenti.css">
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+  <header id="navbar"></header>
+
+  <main id="contenuto" tabindex="-1">
+    <noscript>
+      <p class="messaggio-errore">Questo sito ha bisogno di JavaScript: attivalo nel browser per vedere menu, corsi e commenti.</p>
+    </noscript>
+    <div class="form-pagina">
+      <h1>Accedi o registrati</h1>
+      <div class="form-switch" role="group" aria-label="Scegli il modulo">
+        <button type="button" class="btn attivo" id="btn-mostra-registrazione" aria-controls="form-registrazione" aria-pressed="true">Registrati</button>
+        <button type="button" class="btn" id="btn-mostra-login" aria-controls="form-login" aria-pressed="false">Accedi</button>
+      </div>
+
+      <form id="form-registrazione" enctype="multipart/form-data" aria-label="Registrazione">
+        <div class="form-group">
+          <label for="reg-nome">Nome</label>
+          <input type="text" id="reg-nome" name="nome" maxlength="100" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-username">Username</label>
+          <input type="text" id="reg-username" name="username" minlength="3" maxlength="30" pattern="[a-zA-Z0-9_]{3,30}" autocomplete="username" aria-describedby="hint-username" required>
+          <small id="hint-username" class="hint">Da 3 a 30 caratteri: lettere, numeri e _</small>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" name="password" minlength="8" maxlength="72" autocomplete="new-password" aria-describedby="hint-password" required>
+          <small id="hint-password" class="hint">Minimo 8 caratteri</small>
+        </div>
+        <div class="form-group">
+          <label for="reg-avatar">Foto profilo</label>
+          <input type="file" id="reg-avatar" name="avatar" accept="image/jpeg,image/png,image/webp" aria-describedby="hint-avatar" required>
+          <small id="hint-avatar" class="hint">JPEG, PNG o WebP, massimo 2 MB</small>
+        </div>
+        <div class="form-group">
+          <label for="reg-codice">Codice partner (facoltativo)</label>
+          <input type="password" id="reg-codice" name="codice_partner" maxlength="100" autocomplete="off" aria-describedby="hint-codice">
+          <small id="hint-codice" class="hint">Solo per proprietari e partner: se sei uno studente lascialo vuoto</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Crea account</button>
+        <div id="msg-registrazione" role="alert"></div>
+      </form>
+
+      <form id="form-login" class="hidden" aria-label="Accesso">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Accedi</button>
+        <div id="msg-login" role="alert"></div>
+      </form>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="./js/layout.js"></script>
+  <script src="./js/registrazione.js"></script>
+</body>
+</html>

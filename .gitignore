@@ -1,0 +1,6 @@
+node_modules/
+.env
+public/uploads/avatar/*
+public/uploads/allegati/*
+!public/uploads/*/.gitkeep
+.DS_Store

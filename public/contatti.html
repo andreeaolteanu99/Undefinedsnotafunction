@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commenti e domande — Undefinedsnotafunction</title>
+  <meta name="description" content="Commenti e domande degli iscritti: leggi i messaggi della community e, dopo l'accesso, scrivi i tuoi dubbi allegando un'immagine.">
+  <link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="./css/variabili.css">
+  <link rel="stylesheet" href="./css/componenti.css">
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+  <header id="navbar"></header>
+
+  <main id="contenuto" tabindex="-1">
+    <noscript>
+      <p class="messaggio-errore">Questo sito ha bisogno di JavaScript: attivalo nel browser per vedere menu, corsi e commenti.</p>
+    </noscript>
+    <section class="hero">
+      <h1>Commenti e domande</h1>
+      <p>Leggi i messaggi degli altri iscritti. Per scrivere devi aver effettuato l'accesso.</p>
+    </section>
+
+    <section class="form-pagina">
+      <p id="avviso-login" class="hidden">
+        Per scrivere un messaggio devi <a href="./registrazione.html">registrarti o accedere</a>.
+      </p>
+
+      <form id="form-messaggio" class="hidden" enctype="multipart/form-data" aria-label="Scrivi un messaggio">
+        <div class="form-group">
+          <label for="testo">Il tuo messaggio</label>
+          <textarea id="testo" name="testo" rows="4" maxlength="1000" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="allegato">Immagine (facoltativa)</label>
+          <input type="file" id="allegato" name="allegato" accept="image/jpeg,image/png,image/webp" aria-describedby="hint-allegato">
+          <small id="hint-allegato" class="hint">JPEG, PNG o WebP, massimo 2 MB</small>
+        </div>
+        <button type="submit" class="btn btn-primary">Invia</button>
+        <div id="msg-contatti" role="alert"></div>
+      </form>
+    </section>
+
+    <section>
+      <h2 id="titolo-messaggi">Messaggi</h2>
+      <ul id="elenco-messaggi" class="lista-commenti" aria-labelledby="titolo-messaggi" aria-busy="true"></ul>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script src="./js/layout.js"></script>
+  <script src="./js/contatti.js"></script>
+</body>
+</html>

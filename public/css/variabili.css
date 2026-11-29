@@ -1,0 +1,24 @@
+:root {
+    --verde-scuro: #1B4332;
+    --verde: #2D6A4F;
+    --verde-chiaro: #D8F3DC;
+    --sfondo: #FBF8F2;
+    --carta-bordo: #E7E1D6;
+    --carta-punti: #E9E2D4;
+    --evidenziatore: #F6E27A;
+    --terminale: #0F1F17;
+    --terminale-testo: #B7F0C8;
+    --testo: #1E293B;
+    --bianco: #FFFFFF;
+    --bordo: #CBD5D1;
+    --errore: #B91C1C;
+    --errore-sfondo: #FEE2E2;
+
+    --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-titoli: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-codice: "JetBrains Mono", Consolas, "Courier New", monospace;
+    --raggio: 14px;
+    --ombra: 0 1px 2px rgba(27, 67, 50, 0.08), 0 8px 20px rgba(27, 67, 50, 0.08);
+    --larghezza-max: 1100px;
+    --spazio: 1rem;
+}

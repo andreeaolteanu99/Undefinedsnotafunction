@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>drama.slice(-5) — Undefinedsnotafunction</title>
+  <meta name="description" content="Chat in tempo reale tra gli iscritti e i partner di Undefinedsnotafunction.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="./css/variabili.css">
+  <link rel="stylesheet" href="./css/componenti.css">
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Salta al contenuto</a>
+  <header id="navbar"></header>
+
+  <main id="contenuto" tabindex="-1">
+    <noscript>
+      <p class="messaggio-errore">Questo sito ha bisogno di JavaScript: attivalo nel browser per vedere menu, corsi e commenti.</p>
+    </noscript>
+    <section class="hero">
+      <h1><code>drama.slice(-5)</code></h1>
+      <p>La chat in tempo reale di iscritti e partner: entrando vedi gli ultimi 5 messaggi.</p>
+    </section>
+
+    <section class="chat" aria-labelledby="titolo-chat">
+      <h2 id="titolo-chat" class="visually-hidden">Messaggi della chat</h2>
+      <p id="chat-stato" class="chat-stato">Connessione in corso…</p>
+      <ol id="chat-elenco" class="chat-elenco" aria-live="polite"></ol>
+
+      <form id="form-chat" class="chat-form" aria-label="Scrivi nella chat">
+        <label for="chat-testo" class="visually-hidden">Messaggio</label>
+        <input type="text" id="chat-testo" name="testo" maxlength="500" autocomplete="off" placeholder="Scrivi un messaggio…" required disabled>
+        <button type="submit" class="btn btn-primary" disabled>Invia</button>
+      </form>
+      <p id="msg-chat" class="hidden" role="alert"></p>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+  <script src="./js/layout.js"></script>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./js/chat.js"></script>
+</body>
+</html>

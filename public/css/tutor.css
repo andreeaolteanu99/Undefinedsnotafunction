@@ -1,0 +1,62 @@
+.tutor-pulsante {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 50;
+  width: 64px; height: 64px; padding: 4px; border-radius: 50%;
+  border: 2px solid var(--verde-scuro); background: var(--bianco);
+  box-shadow: 3px 3px 0 var(--verde-scuro); cursor: pointer;
+}
+.tutor-pulsante img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+.tutor-pulsante:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--verde-scuro); }
+
+.tutor-pannello {
+  position: fixed; right: 1rem; bottom: 5.5rem; z-index: 50;
+  width: min(400px, calc(100vw - 2rem)); height: min(560px, calc(100vh - 7rem));
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--sfondo); border: 2px solid var(--verde-scuro);
+  border-radius: var(--raggio); box-shadow: var(--ombra);
+  font-family: var(--font); color: var(--testo);
+}
+.tutor-pannello.hidden { display: none !important; }
+
+.tutor-intestazione {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.75rem;
+  background: var(--verde-scuro); color: var(--bianco);
+}
+.tutor-intestazione-titolo { flex: 1; margin: 0; font: 700 0.95rem var(--font); }
+.tutor-icona-btn {
+  background: transparent; border: 0; color: var(--bianco); font-size: 1.1rem;
+  cursor: pointer; padding: 0.25rem 0.5rem; border-radius: 6px;
+}
+.tutor-icona-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.tutor-pannello :focus-visible { outline: 3px solid var(--evidenziatore); outline-offset: 2px; }
+
+.tutor-messaggi { flex: 1; overflow-y: auto; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.tutor-msg { max-width: 92%; padding: 0.55rem 0.75rem; border-radius: 12px; line-height: 1.45; font-size: 0.93rem; overflow-wrap: anywhere; }
+.tutor-msg-utente { align-self: flex-end; background: var(--verde); color: var(--bianco); white-space: pre-wrap; }
+.tutor-msg-tutor { align-self: flex-start; background: var(--bianco); border: 1px solid var(--carta-bordo); }
+.tutor-msg p { margin: 0 0 0.5rem; }
+.tutor-msg > :last-child { margin-bottom: 0; }
+.tutor-msg ul { margin: 0 0 0.5rem; padding-left: 1.2rem; }
+.tutor-msg a { color: var(--verde); font-weight: 700; }
+.tutor-titolo { font-weight: 700; font-family: var(--font-titoli); }
+.tutor-msg code { font-family: var(--font-codice); font-size: 0.85em; background: var(--verde-chiaro); padding: 0 0.25em; border-radius: 4px; }
+.tutor-msg pre {
+  margin: 0 0 0.5rem; padding: 0.6rem; overflow-x: auto; border-radius: 8px;
+  background: var(--terminale); color: var(--terminale-testo);
+}
+.tutor-msg pre code { background: none; padding: 0; color: inherit; font-size: 0.82rem; }
+.tutor-scrive::after { content: '▍'; animation: tutor-cursore 0.9s steps(1) infinite; }
+@keyframes tutor-cursore { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tutor-scrive::after { animation: none; } }
+
+.tutor-stato { margin: 0; padding: 0.4rem 0.75rem; background: var(--errore-sfondo); color: var(--errore); font-size: 0.88rem; }
+.tutor-stato.hidden { display: none; }
+.tutor-modulo { display: flex; gap: 0.5rem; padding: 0.6rem; border-top: 1px solid var(--carta-bordo); background: var(--bianco); }
+.tutor-modulo.hidden { display: none; }
+.tutor-modulo textarea {
+  flex: 1; resize: none; padding: 0.5rem; font: inherit; font-size: 0.93rem;
+  border: 1px solid var(--bordo); border-radius: 8px; background: var(--sfondo); color: var(--testo);
+}
+
+@media (max-width: 480px) {
+  .tutor-pannello { right: 0.5rem; bottom: 5rem; width: calc(100vw - 1rem); height: calc(100vh - 6rem); }
+}
